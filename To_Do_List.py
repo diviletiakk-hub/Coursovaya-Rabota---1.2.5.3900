@@ -53,7 +53,7 @@ while True: # меню
             else: # если нет такой задачи
                 print("Такой задачи нет.")
 
-    elif choice == "4": # возможность удаления задаачи
+    elif choice == "4": # возможность удаления задачи
             print("\n--- СПИСОК ЗАДАЧ ---")
             for i in range(len(tasks)):
                 print(i + 1, tasks[i]["title"], "-", tasks[i]["status"])
@@ -67,3 +67,13 @@ while True: # меню
                     print("Задача удалена!")
                 else:
                     print("Такой задачи нет.")
+
+    elif choice == "5": # возможноть посмотреть выполненные задачи
+        print("\n--- ВЫПОЛНЕННЫЕ ЗАДАЧИ ---")
+        found = False
+        for i in range(len(tasks)):
+            if tasks[i]["status"] == "готово":
+                print(i + 1, tasks[i]["title"], "-", tasks[i]["status"])
+                found = True
+        if not found:
+            print("Выполненных задач нет")
