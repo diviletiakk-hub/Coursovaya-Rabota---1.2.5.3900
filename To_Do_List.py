@@ -25,20 +25,19 @@ def save_tasks(tasks): # реализация сохранения задач с
         logging.error(f"Ошибка при сохранении задач: {e}")
         print("Произошла ошибка при сохранении задач")
 
-def show_tasks(tasks): # реализация показа задач с фильтрацией по статусу
-    global mode
+def show_tasks(tasks, mode="all"): # реализация показа задач с фильтрацией по статусу
     print("\n--- СПИСОК ЗАДАЧ ---")
     found = False
     for i in range(len(tasks)):
         task = tasks[i]
-        if mode == "done" and task["status"] == "готово":
+        if mode == "done" and task["status"] != "готово":
             continue
-        if mode == "indone" and task["status"] == "не готово":
+        if mode == "undone" and task["status"] != "не готово":
             continue
         print(i + 1, task["title"], "-", task["status"])
         found = True
     if not found:
-        print("Задачи не найдены")
+        print("Задач нет")
 
 def add_task(tasks): # реализация добавления задачи
     title = input("Введите название задачи: ")
@@ -83,21 +82,23 @@ def delete_task(tasks): # реализация удаления задачи с 
     else:
         print("Такой задачи нет")
 
-def main(): # сборка для номральной работы программы
-    global mode
+def main():
     tasks = load_tasks()
+    
     while True:
-        print("\n--- МЕНЮ ---")
-        print("1. Показать задачи")
+        print("\n=== ЗАДАЧНИК ===")
+        print("1. Показать все задачи")
         print("2. Добавить задачу")
         print("3. Изменить статус задачи")
         print("4. Удалить задачу")
-        print("5. Выход")
-        choice = input("Выберите действие: ")
-
+        print("5. Показать выполненные")
+        print("6. Показать невыполненные")
+        print("0. Выход")
+        
+        choice = input("Выберите пункт: ")
+        
         if choice == "1":
-            mode = input("Введите режим (done/indone/all): ").strip().lower()
-            show_tasks(tasks)
+            show_tasks(tasks, "all")
         elif choice == "2":
             add_task(tasks)
         elif choice == "3":
@@ -105,9 +106,14 @@ def main(): # сборка для номральной работы програ
         elif choice == "4":
             delete_task(tasks)
         elif choice == "5":
+            show_tasks(tasks, "done")
+        elif choice == "6":
+            show_tasks(tasks, "undone")
+        elif choice == "0":
+            print("Выход")
             break
         else:
-            print("Некорректный выбор. Попробуйте снова.")
+            print("Неверный ввод")
 if __name__ == "__main__":
     main()
     
