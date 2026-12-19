@@ -28,27 +28,4 @@ while True: # меню
             for i in range(len(tasks)):
                 print(i + 1, tasks[i]["title"], "-", tasks[i]["status"])
     
-    elif choice == "2": # добавление задачи
-        title = input("Введите название задачи: ")
-        tasks.append({"title": title, "status": "не готово"})
-        with open(FILE, "w", encoding="utf-8") as f:
-            json.dump(tasks, f, ensure_ascii=False, indent=4)
-        print("Задача добавлена!")
-
-    elif choice == "3": # изменение статуса
-            print("\n--- СПИСОК ЗАДАЧ ---")
-            for i in range(len(tasks)):
-                print(i + 1, tasks[i]["title"], "-", tasks[i]["status"])
-            if len(tasks) > 0:
-                num = int(input("Введите номер задачи: "))
-                index = num - 1
-                if 0 <= index < len(tasks):
-                    if tasks[index]["status"] == "не готово":
-                        tasks[index]["status"] = "готово"
-                    else:
-                        tasks[index]["status"] = "не готово"
-                    with open(FILE, "w", encoding="utf-8") as f:
-                        json.dump(tasks, f, ensure_ascii=False)
-                    print("Статус изменен!")
-                else:
-                    print("Такой задачи нет.")
+    
