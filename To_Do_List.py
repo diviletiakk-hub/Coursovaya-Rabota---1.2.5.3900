@@ -45,3 +45,23 @@ def add_task(tasks):
     save_tasks(tasks)
     print("Задача добавлена!")
 
+def toggle_task(tasks):
+    show_tasks(tasks)
+    if len(tasks) == 0:
+        return
+    try:
+        num = int(input("Введите номер задачи: "))
+    except ValueError:
+        logging.error("Ошибка: введено не число при выборе задачи")
+        print("Ошибка: введите число")
+        return
+    index = num - 1
+    if 0 <= index < len(tasks):
+        if tasks[index]["status"] == "не готово":
+            tasks[index]["status"] = "готово"
+        else:
+            tasks[index]["status"] = "не готово"
+        save_tasks(tasks)
+        print("Статус изменен!")
+
+    
