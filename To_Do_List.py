@@ -77,3 +77,13 @@ while True: # меню
                 found = True
         if not found:
             print("Выполненных задач нет")
+
+    elif choice == "6": # возможность посмотреть невыполненные задачи
+        print("\n--- НЕВЫПОЛНЕННЫЕ ЗАДАЧИ ---")
+        found = False
+        for i in range(len(tasks)):
+            if tasks[i]["status"] == "не готово":
+                print(i + 1, tasks[i]["title"], "-", tasks[i]["status"])
+                found = True
+        if not found:
+            print("Невыполненных задач нет")
