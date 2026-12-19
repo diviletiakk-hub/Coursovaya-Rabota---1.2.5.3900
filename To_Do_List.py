@@ -52,3 +52,18 @@ while True: # меню
                 print("Статус изменен!")
             else: # если нет такой задачи
                 print("Такой задачи нет.")
+
+    elif choice == "4": # возможность удаления задаачи
+            print("\n--- СПИСОК ЗАДАЧ ---")
+            for i in range(len(tasks)):
+                print(i + 1, tasks[i]["title"], "-", tasks[i]["status"])
+            if len(tasks) > 0:
+                num = int(input("Введите номер задачи, чтобы удалить: "))
+                index = num - 1
+                if 0 <= index < len(tasks): # выбор задачи от 1 до последнего номера добавленой задачи
+                    del tasks[index] # удаление задачи
+                    with open(FILE, "w", encoding="utf-8") as f:
+                        json.dump(tasks, f, ensure_ascii=False)
+                    print("Задача удалена!")
+                else:
+                    print("Такой задачи нет.")
