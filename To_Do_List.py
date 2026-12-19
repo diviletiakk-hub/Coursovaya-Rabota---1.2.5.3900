@@ -34,3 +34,21 @@ while True: # меню
         with open(FILE, "w", encoding="utf-8") as f:
             json.dump(tasks, f, ensure_ascii=False, indent=4)
         print("Задача добавлена!")
+
+    elif choice == "3": # изменение статуса
+        print("\n--- СПИСОК ЗАДАЧ ---")
+        for i in range(len(tasks)):
+            print(i + 1, tasks[i]["title"], "-", tasks[i]["status"])
+        if len(tasks) > 0: # есть ли задачи?
+            num = int(input("Введите номер задачи для изменения статуса: "))
+            index = num - 1
+            if 0 <= index < len(tasks): # выбор задачи от 1 до номера посленей добавленой задачи
+                if tasks[index]["status"] == "не готово":
+                    tasks[index]["status"] = "готово"
+                else:
+                    tasks[index]["status"] = "не готово"
+                with open(FILE, "w", encoding="utf-8") as f:
+                    json.dump(tasks, f, ensure_ascii=False)
+                print("Статус изменен!")
+            else: # если нет такой задачи
+                print("Такой задачи нет.")
