@@ -28,4 +28,9 @@ while True: # меню
             for i in range(len(tasks)):
                 print(i + 1, tasks[i]["title"], "-", tasks[i]["status"])
     
-    
+    elif choice == "2": # добавление задачи
+        title = input("Введите название задачи: ")
+        tasks.append({"title": title, "status": "не готово"})
+        with open(FILE, "w", encoding="utf-8") as f:
+            json.dump(tasks, f, ensure_ascii=False, indent=4)
+        print("Задача добавлена!")
