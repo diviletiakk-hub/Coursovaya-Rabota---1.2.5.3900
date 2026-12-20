@@ -45,7 +45,7 @@ def add_task(tasks): # реализация добавления задачи
     save_tasks(tasks)
     print("Задача добавлена!")
 
-def toggle_task(tasks): # реализкация изменения статуса задачи с проверкой на корректность ввода
+def toggle_task(tasks): # реализация изменения статуса задачи с проверкой на корректность ввода
     show_tasks(tasks)
     if len(tasks) == 0:
         return
@@ -69,9 +69,9 @@ def delete_task(tasks): # реализация удаления задачи с 
     if len(tasks) == 0:
         return
     try:
-        num = int(input("Ввудите номер задачи для удаления: "))
+        num = int(input("Введите номер задачи для удаления: "))
     except ValueError:
-        logging.error("Неккоректный ввод при удалении задачи")
+        logging.error("Некорректный ввод при удалении задачи")
         print("Ошибка: Введите число")
         return
     index = num - 1
@@ -82,7 +82,7 @@ def delete_task(tasks): # реализация удаления задачи с 
     else:
         print("Такой задачи нет")
 
-def main():
+def main(): # сборка всех функций в одну программу с обработкой ошибок
     tasks = load_tasks()
     
     while True:
